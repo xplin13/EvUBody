@@ -41,6 +41,28 @@ addEventListener("scroll", setNavigation, {passive:true});
 addEventListener("resize", setNavigation);
 setNavigation();
 
+const motion = $("#motion");
+const motionButton = $("#motion-play");
+function reflectMotion() {
+  setIcon(motionButton, motion.paused ? "play" : "pause");
+  motionButton.title = (motion.paused ? "Play" : "Pause") + " motion preview";
+  motionButton.setAttribute("aria-label", motionButton.title);
+}
+function toggleMotion() {
+  if (!motion.paused) return motion.pause();
+  if (motion.error) motion.load();
+  motion.play().catch(reflectMotion);
+}
+motion.addEventListener("play", reflectMotion);
+motion.addEventListener("pause", reflectMotion);
+motion.onclick = motionButton.onclick = toggleMotion;
+motion.muted = true;
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  motion.autoplay = false;
+  motion.pause();
+} else motion.play().catch(reflectMotion);
+reflectMotion();
+
 const recording = $("#recording");
 const player = $("#player");
 const views = $("#views");
@@ -50,7 +72,6 @@ const seek = $("#seek");
 const speed = $("#speed");
 const timer = $("#clock");
 const error = $("#media-error");
-
 
 const toggle = $("#toggle");
 function reflectState() {
@@ -64,13 +85,6 @@ toggle.onclick = () => {
   recording.play().catch(e => {if (e.name !== "AbortError") error.hidden = false});
 };
 reflectState();
-function playCupSequence(event) {
-  event.preventDefault();
-  location.hash = "gallery";
-  group(1, true);
-}
-$("#motion-play").onclick = playCupSequence;
-$(".motion-link").onclick = playCupSequence;
 
 // All four tiles come from a single video frame, including after a seek.
 function paint(source) {

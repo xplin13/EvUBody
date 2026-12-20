@@ -50,9 +50,8 @@ h1 span{color:#7ebaff}
 .actions a:hover{background-color:#203550;border-color:#81b8ef}
 .actions .primary:hover{background:#cfe9ff;border-color:#cfe9ff}
 .signal{width:100%;position:relative;isolation:auto}
-.motion-link{display:block;width:100%;height:100%}
 .visual{position:relative;width:100%;aspect-ratio:1.425}
-.visual img{position:absolute;width:114%;max-width:none;left:-7%;bottom:-3%;height:auto;mix-blend-mode:screen;mask-image:radial-gradient(ellipse 57% 68% at 50% 55%,black 60%,transparent 95%);cursor:pointer}
+.visual video{position:absolute;width:114%;max-width:none;left:-7%;bottom:-3%;height:auto;mix-blend-mode:screen;mask-image:radial-gradient(ellipse 57% 68% at 50% 55%,black 60%,transparent 95%);cursor:pointer}
 .corner{width:14px;height:14px;position:absolute;opacity:.6;border:solid #7196bf;pointer-events:none}
 .tl{top:3%;left:5%;border-width:1px 0 0 1px}
 .tr{top:3%;right:5%;border-width:1px 1px 0 0}
@@ -174,7 +173,7 @@ footer .repo{margin-left:auto}
   .actions a,.actions .primary{padding-inline:13px;gap:7px;font-size:.9rem}
   .clip{gap:8px;font-size:.82rem}
   .visual{aspect-ratio:1.25}
-  .visual img{width:124%;left:-12%}
+  .visual video{width:124%;left:-12%}
   .title{font-size:clamp(1.36rem,2.35vw,1.62rem)}
   .signal figcaption{gap:14px;font-size:.8rem}
   .key{gap:6px}
@@ -222,7 +221,7 @@ footer .repo{margin-left:auto}
   .actions small{display:inline}
   .signal{width:min(100%,470px);margin:1.6rem auto 0}
   .visual{aspect-ratio:1.48}
-  .visual img{width:104%;left:-2%}
+  .visual video{width:104%;left:-2%}
   .signal figcaption{gap:17px;font-size:.84rem;margin:.7rem 0 0}
   .section{padding-block:3.4rem}
   .section-head,.example,.split{display:flex;flex-direction:column;align-items:flex-start}

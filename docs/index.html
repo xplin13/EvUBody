@@ -16,9 +16,9 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="motion.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="links.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,11 +67,11 @@
       </div>
       <figure class="signal">
         <div class="visual">
-          <a class="motion-link" href="#gallery" aria-label="Watch all four views of the cup sequence"><img src="motion.webp" width="1440" height="1080" alt="A participant separating stacked cups, visualized with events and the reference skeleton"></a>
+          <video id="motion" src="motion.mp4" poster="motion.webp" width="960" height="720" autoplay muted loop playsinline preload="auto" aria-label="A participant separating stacked cups, visualized with events and the reference skeleton"></video>
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         </div>
         <figcaption>
-          <button id="motion-play" class="play-btn" type="button" aria-label="Play four synchronized views"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          <button id="motion-play" class="play-btn" type="button" aria-controls="motion" aria-label="Play motion preview"><svg aria-hidden="true"><use href="#play"/></svg></button>
           <span class="key on">ON events</span><span class="key off">OFF events</span><span class="key ref">Reference pose</span>
         </figcaption>
       </figure>
