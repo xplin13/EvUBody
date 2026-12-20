@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvUBody | ICLR 2027</title>
+  <meta name="description" content="Explore 2,436 manipulation sequences and a causal method for reconstructing 3D upper-body and hand motion from sparse RGB frames and events.">
+  <meta name="theme-color" content="#07101f">
+  <meta property="og:title" content="EvUBody · ICLR 2027">
+  <meta property="og:description" content="3D upper-body and hand reconstruction from sparse RGB frames and event streams.">
+  <meta property="og:image" content="https://xplin13.github.io/EvUBody/cover.jpg">
+  <meta property="og:url" content="https://xplin13.github.io/EvUBody/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xplin13.github.io/EvUBody/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="motion.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="links.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.58.1.8-.25.8-.56v-2.17c-3.27.71-3.96-1.38-3.96-1.38-.53-1.37-1.3-1.72-1.3-1.72-1.06-.73.08-.72.08-.72 1.17.09 1.79 1.21 1.79 1.21 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.61-.3-5.35-1.31-5.35-5.81 0-1.29.46-2.34 1.21-3.16-.12-.29-.52-1.49.12-3.11 0 0 .98-.31 3.22 1.2a11 11 0 0 1 5.86 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.62.24 2.82.12 3.11a4.56 4.56 0 0 1 1.21 3.16c0 4.52-2.75 5.5-5.37 5.79.42.36.8 1.08.8 2.18v3.21c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.8c0-.9.9-1.4 1.6-.96l12 7.2a1.1 1.1 0 0 1 0 1.92l-12 7.2c-.7.43-1.6-.1-1.6-.96Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5m-16 7a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10m-9-15 9 5 9-5M7.5 4.5l9 5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7V5Z"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7V5Z"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#overview"><img src="mark.svg" width="37" height="37" alt="">EvUBody</a>
+    <nav id="navigation" aria-label="Project">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <a class="repo" href="https://github.com/xplin13/EvUBody"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    <button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="overview" aria-labelledby="title">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="venue">ICLR 2027</div>
+        <h1 id="title"><span>Ev</span>UBody</h1>
+        <p class="title">Resolving Kinematic Ambiguity in Event-Assisted Joint <span class="unit">Upper-Body</span> and Hand Reconstruction</p>
+        <p class="authors"><a href="https://xplin13.github.io/">Xiaopeng Lin</a>, Aobotao Dai, Ruoqi Yang, et al.</p>
+        <div class="actions">
+          <a class="primary" href="#gallery"><svg aria-hidden="true"><use href="#play"/></svg>View demos</a>
+          <a data-hf="dataset" href="#hf-dataset"><svg aria-hidden="true"><use href="#database"/></svg>Dataset <small>Soon</small></a>
+          <a data-hf="weights" href="#hf-weights"><svg aria-hidden="true"><use href="#box"/></svg>Weights <small>Soon</small></a>
+        </div>
+      </div>
+      <figure class="signal">
+        <div class="visual">
+          <a class="motion-link" href="#gallery" aria-label="Watch all four views of the cup sequence"><img src="motion.webp" width="1440" height="1080" alt="A participant separating stacked cups, visualized with events and the reference skeleton"></a>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        </div>
+        <figcaption>
+          <button id="motion-play" class="play-btn" type="button" aria-label="Play four synchronized views"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          <span class="key on">ON events</span><span class="key off">OFF events</span><span class="key ref">Reference pose</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="section-head">
+      <div><h2 id="gallery-title">Motion gallery</h2>
+        <p>Four synchronized views of tabletop tasks from EvUBody-Interact.</p>
+      </div>
+      <div class="switch" id="groups" role="group" aria-label="Recording group">
+        <button type="button" aria-pressed="true" data-group="0">Normal speed</button>
+        <button type="button" aria-pressed="false" data-group="1">Fast motion</button>
+      </div>
+    </div>
+    <div id="player" class="player" role="group" aria-label="Synchronized video player">
+      <video id="recording" src="clip-01.mp4" muted playsinline loop preload="none" controls poster="clip-01.webp" width="1152" height="768" aria-label="RGB, events, reference skeleton and pose overlay"></video>
+      <div id="views" class="views" hidden>
+        <div class="panel"><canvas width="576" height="384" aria-label="RGB"></canvas><span>RGB</span></div>
+        <div class="panel"><canvas width="576" height="384" aria-label="Events"></canvas><span>Events</span></div>
+        <div class="panel"><canvas width="576" height="384" aria-label="Reference pose"></canvas><span>Reference pose</span></div>
+        <div class="panel"><canvas width="576" height="384" aria-label="RGB + pose"></canvas><span>RGB + pose</span></div>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" id="toggle" class="play-btn" aria-label="Play recording"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <button type="button" id="prev-frame" title="Previous frame" aria-label="Previous frame"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+        <button type="button" id="next-frame" title="Next frame" aria-label="Next frame"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <output id="clock" aria-live="off">0:00 / 0:20</output>
+        <input type="range" id="seek" aria-label="Video position" value="0" min="0" max="19.9" step="0.001">
+        <label class="rate"><select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <button type="button" id="enlarge" aria-label="Enter full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div id="media-error" role="status" hidden>Playback is unavailable here. <a href="clip-01.mp4">Open MP4</a></div>
+    </div>
+    <div class="example" hidden><strong aria-live="polite" id="current"></strong><span>Interact · <i></i>Left hand <i></i>Right hand</span></div>
+    <div id="clips" class="clips" role="group" aria-label="Choose a recording"></div>
+    <noscript>Enable JavaScript to explore all ten recordings. The video shows RGB, events, the reference skeleton and the pose overlay in reading order.</noscript>
+  </section>
+
+  <section id="dataset" class="pale" aria-labelledby="dataset-title">
+    <div class="wrap section">
+      <div class="split">
+        <h2 id="dataset-title">The dataset</h2>
+        <p>A moving wrist can carry every finger across the image, even when the grip stays fixed. EvUBody pairs RGB frames and events with 3D poses for the upper body and both hands, so researchers can study arm motion and finger articulation together.</p>
+      </div>
+      <dl class="numbers">
+        <div><dt>Sequences</dt><dd>2,436</dd></div>
+        <div><dt>Hours of motion</dt><dd>15.18</dd></div>
+        <div><dt>Real-world tasks</dt><dd>120</dd></div>
+        <div><dt>Pose nodes</dt><dd>57</dd></div>
+      </dl>
+      <div class="subsets">
+        <article>
+          <h3>EvUBody-Interact</h3>
+          <div class="meta">1,809 sequences · Recorded events</div>
+          <p>Fifteen participants perform tasks across 12 categories in normal and low light. Eight separate RGB cameras provide the views for markerless pose fitting. Training, validation and test sets use different participants.</p>
+        </article>
+        <article>
+          <h3>EvUBody-OakInk2</h3>
+          <div class="meta">627 sequences · Simulated events</div>
+          <p>We generate events from the full top-view OakInk2 videos with v2e and Super SloMo before sampling sparse RGB frames. The original SMPL-X and MANO annotations supply the 30 Hz pose references.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section method" id="method" aria-labelledby="method-title">
+    <div class="split">
+      <h2 id="method-title">Method</h2>
+      <p>The latest RGB frame locates the hands. Short and long windows of events capture motion until the next frame arrives. The model combines these cues across joints and time, using only current and past observations.</p>
+    </div>
+    <figure>
+      <a href="method.webp" target="_blank" rel="noopener" title="View full-resolution diagram">
+        <img src="method.webp" alt="The RGB and event encoders share hand regions. Fusion feeds spatial and causal temporal attention, followed by body and hand decoding." loading="lazy">
+        <svg aria-hidden="true"><use href="#expand"/></svg>
+      </a>
+      <figcaption>Each pose contains 15 body nodes and 21 nodes per hand. The hand decoder predicts finger positions relative to the wrist, keeping each hand attached to the corresponding arm.</figcaption>
+    </figure>
+  </section>
+
+  <section class="pale" id="results" aria-labelledby="results-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <div><h2 id="results-title">Reconstruction error</h2>
+          <p>Evaluated between RGB frames across all 57 pose nodes. Lower is better.</p>
+        </div>
+        <div id="metrics" class="switch" role="group" aria-label="Error metric">
+          <button type="button" data-metric="0" aria-pressed="true">MPJPE</button>
+          <button type="button" data-metric="1" aria-pressed="false">PA-MPJPE</button>
+        </div>
+      </div>
+      <div id="chart" class="chart" aria-live="polite">
+        <article>
+          <h3>Interact <span>Test</span></h3>
+          <div class="bar"><span>RGB only</span><div><i style="width:92.87%"></i></div><strong>41.79 mm</strong></div>
+          <div class="bar fusion"><span>RGB + events</span><div><i style="width:85.96%"></i></div><strong>38.68 mm</strong></div>
+        </article>
+        <article>
+          <h3>OakInk2 <span>Validation</span></h3>
+          <div class="bar"><span>RGB only</span><div><i style="width:52%"></i></div><strong>23.40 mm</strong></div>
+          <div class="bar fusion"><span>RGB + events</span><div><i style="width:46.6%"></i></div><strong>20.97 mm</strong></div>
+        </article>
+      </div>
+      <p class="fine"><span id="definition">MPJPE is the mean per-joint position error.</span> We retain one in three RGB frames at the original exposure (EV0) and evaluate only timestamps with withheld RGB.</p>
+    </div>
+  </section>
+
+  <section class="wrap section resources" id="resources" aria-labelledby="resources-title">
+    <h2 id="resources-title">Resources</h2>
+    <div class="downloads">
+      <a href="https://github.com/xplin13/EvUBody"><svg aria-hidden="true"><use href="#github"/></svg><span>Project repository</span><span>GitHub</span><b>View repository</b></a>
+      <a id="hf-dataset" data-resource="dataset" aria-disabled="true"><svg aria-hidden="true"><use href="#database"/></svg><span>Dataset</span><span>Hugging Face</span><b>Coming soon</b></a>
+      <a id="hf-weights" data-resource="weights" aria-disabled="true"><svg aria-hidden="true"><use href="#box"/></svg><span>Model weights</span><span>Hugging Face</span><b>Coming soon</b></a>
+    </div>
+    <p class="fine">The repository currently hosts the project page and video examples. Training and inference code will follow.</p>
+    <div class="cite">
+      <div><h3>Citation</h3><button id="copy" type="button"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy BibTeX</span></button></div>
+      <pre><code id="bib">@inproceedings{lin2027evubody,
+  title = {{EvUBody}: Resolving Kinematic Ambiguity in Event-Assisted Joint Upper-Body and Hand Reconstruction},
+  author = {Lin, Xiaopeng and Dai, Aobotao and Yang, Ruoqi and others},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027}
+}</code></pre>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="wordmark" href="#overview"><img src="mark.svg" width="32" height="32" alt="">EvUBody</a><span>ICLR 2027</span><a class="repo" href="https://github.com/xplin13/EvUBody"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div></footer>
+</body>
+</html>
