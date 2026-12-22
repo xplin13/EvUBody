@@ -24,13 +24,12 @@
 | Resource | Host | Availability |
 | --- | --- | --- |
 | [Interactive video gallery](https://xplin13.github.io/EvUBody/#gallery) | GitHub Pages | 10 recordings |
-| [EvUBody dataset][dataset] | 🤗 Hugging Face | Coming soon |
-| [Model weights][weights] | 🤗 Hugging Face | Coming soon |
-| Training and inference code | GitHub | Coming soon |
+| [EvUBody dataset][dataset] | 🤗 Hugging Face | Available |
+| [Model weights][weights] | 🤗 Hugging Face | Available |
+| [Training](TRAINING.md) and [inference](INFERENCE.md) code | GitHub | Available |
 
-<!-- When the releases go live, update the availability labels above and the two URLs in docs/links.js. -->
-[dataset]: https://xplin13.github.io/EvUBody/#hf-dataset
-[weights]: https://xplin13.github.io/EvUBody/#hf-weights
+[dataset]: https://huggingface.co/datasets/AobtDAI/EvUBody
+[weights]: https://huggingface.co/AobtDAI/EvUBody
 
 ## Dataset
 
