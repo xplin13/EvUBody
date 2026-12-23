@@ -111,9 +111,10 @@ output{font-size:.87rem;color:#e5eefa;white-space:nowrap;font-weight:600;min-wid
 .example i+i{background:#256dcb}
 .clips{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .clip-credit{margin-top:1.05rem;font-size:.85rem;line-height:1.75}
+.clip-credit a{white-space:nowrap}
 .clip-credit a,.fine a{color:var(--blue);font-weight:650;text-underline-offset:.18em}
 .clip-credit a:hover,.fine a:hover{text-decoration:underline}
-#source-recording{white-space:nowrap;margin-left:.85rem}
+#source-recording{margin-left:.85rem}
 .clip{display:flex;align-items:center;gap:.75rem;padding:9px;text-align:left;border-radius:10px;border:1px solid var(--line);font-size:.88rem;font-weight:700;line-height:1.36}
 .thumb img{width:100%;height:100%;object-fit:contain}
 .clip:hover{border-color:#8bacd1}

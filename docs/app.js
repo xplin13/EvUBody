@@ -147,7 +147,6 @@ function file(index, extension) {
 }
 let activeClip = 0;
 let pendingSeek = null;
-let poster;
 function choose(index, play) {
   recording.pause();
   stopDrawing();
@@ -172,11 +171,17 @@ function choose(index, play) {
   recording.playbackRate = Number(speed.value);
   seek.max = examples[index][3];
   showTime(0);
-  poster = new Image();
-  poster.onload = function() {
-    if (this === poster && !recording.currentTime && recording.paused) paint(this);
-  };
-  poster.src = recording.poster;
+  // play() clears the paused flag before the first frame arrives.
+  // Use the selected thumbnail while the new video buffers.
+  const poster = $("#clips [aria-pressed=true] img");
+  function showPoster() {
+    if (activeClip === index && !recording.currentTime && (recording.paused || recording.readyState < 2)) paint(poster);
+  }
+  if (poster.naturalWidth) showPoster();
+  else {
+    for (const ctx of contexts) ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    poster.addEventListener("load", showPoster, {once:true});
+  }
   if (play) $("#toggle").click();
 }
 function group(which, play) {
