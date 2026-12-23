@@ -16,9 +16,9 @@
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="motion.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="links.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="links.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -89,7 +89,7 @@
       </div>
     </div>
     <div id="player" class="player" role="group" aria-label="Synchronized video player">
-      <video id="recording" src="clip-01.mp4" muted playsinline loop preload="none" controls poster="clip-01.webp" width="1152" height="768" aria-label="RGB, events, reference skeleton and pose overlay"></video>
+      <video id="recording" src="clip-01.mp4?v=20260908_200335" muted playsinline loop preload="none" controls poster="clip-01.webp?v=20260908_200335" width="1152" height="768" aria-label="RGB, events, reference skeleton and pose overlay"></video>
       <div id="views" class="views" hidden>
         <div class="panel"><canvas width="576" height="384" aria-label="RGB"></canvas><span>RGB</span></div>
         <div class="panel"><canvas width="576" height="384" aria-label="Events"></canvas><span>Events</span></div>
@@ -100,15 +100,16 @@
         <button type="button" id="toggle" class="play-btn" aria-label="Play recording"><svg aria-hidden="true"><use href="#play"/></svg></button>
         <button type="button" id="prev-frame" title="Previous frame" aria-label="Previous frame"><svg aria-hidden="true"><use href="#prev"/></svg></button>
         <button type="button" id="next-frame" title="Next frame" aria-label="Next frame"><svg aria-hidden="true"><use href="#next"/></svg></button>
-        <output id="clock" aria-live="off">0:00 / 0:20</output>
-        <input type="range" id="seek" aria-label="Video position" value="0" min="0" max="19.9" step="0.001">
+        <output id="clock" aria-live="off">0:00 / 0:06</output>
+        <input type="range" id="seek" aria-label="Video position" value="0" min="0" max="6.499393" step="0.001">
         <label class="rate"><select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
         <button type="button" id="enlarge" aria-label="Enter full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
       </div>
-      <div id="media-error" role="status" hidden>Playback is unavailable here. <a href="clip-01.mp4">Open MP4</a></div>
+      <div id="media-error" role="status" hidden>Playback is unavailable here. <a href="clip-01.mp4?v=20260908_200335">Open MP4</a></div>
     </div>
     <div class="example" hidden><strong aria-live="polite" id="current"></strong><span>Interact · <i></i>Left hand <i></i>Right hand</span></div>
     <div id="clips" class="clips" role="group" aria-label="Choose a recording"></div>
+    <p class="clip-credit">Cropped and aligned from <a href="https://huggingface.co/datasets/AobtDAI/EvUBody">EvUBody-Interact</a> by Xiaopeng Lin et al. · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> <a id="source-recording" hidden>View original recording</a></p>
     <noscript>Enable JavaScript to explore all ten recordings. The video shows RGB, events, the reference skeleton and the pose overlay in reading order.</noscript>
   </section>
 
@@ -187,7 +188,7 @@
       <a id="hf-dataset" data-resource="dataset" aria-disabled="true"><svg aria-hidden="true"><use href="#database"/></svg><span>Dataset</span><span>Hugging Face</span><b>Coming soon</b></a>
       <a id="hf-weights" data-resource="weights" aria-disabled="true"><svg aria-hidden="true"><use href="#box"/></svg><span>Model weights</span><span>Hugging Face</span><b>Coming soon</b></a>
     </div>
-    <p class="fine">The repository currently hosts the project page and video examples. Training and inference code will follow.</p>
+    <p class="fine">See the <a href="https://github.com/xplin13/EvUBody/blob/main/TRAINING.md">training guide</a> and <a href="https://github.com/xplin13/EvUBody/blob/main/INFERENCE.md">inference guide</a> for setup and usage.</p>
     <div class="cite">
       <div><h3>Citation</h3><button id="copy" type="button"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy BibTeX</span></button></div>
       <pre><code id="bib">@inproceedings{lin2027evubody,

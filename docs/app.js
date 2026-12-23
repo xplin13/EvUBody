@@ -124,19 +124,27 @@ recording.addEventListener("pause", () => {stopDrawing(); drawFrame()});
 recording.addEventListener("seeked", drawFrame);
 recording.addEventListener("error", () => {error.hidden = false});
 
+// Title, caption, frames, seconds, and optional Interact sequence ID.
+// The four linked excerpts use source frames 78–174, 22–82, 29–81 and 19–96
+// (inclusive). Their event views are reflected horizontally to match RGB.
+const revision = "fb77a93eef1135a2cd2e3482bde59291c23145a9";
 const examples = [
-  ["Open a box", "Unfold a cardboard box with both hands.", 297, 19.9002],
+  ["Pour a drink", "Tilt the bottle with one hand and steady the cup with the other.", 97, 6.499393, "20260908_200335"],
   ["Hidden object", "Retrieve an object from behind a box.", 91, 6.0974],
-  ["Partial occlusion", "Grasp an object partly covered by a towel.", 142, 9.5146],
+  ["Open a bottle", "Hold the bottle steady and twist off the cap.", 61, 4.087247, "20260907_185410"],
   ["Overlapping cups", "Find the target among overlapping containers.", 181, 12.1277],
   ["Retrieve a cup", "Take a cup from behind an obstacle.", 116, 7.7725],
-  ["Stacked cups", "Separate a stack of colored cups.", 113, 7.5715],
+  ["Swap cups", "Switch the two cups between hands.", 53, 3.551215, "20260909_144555"],
   ["Reach behind", "Reach behind a box to retrieve a small object.", 136, 9.1126],
-  ["Lift and fold", "Lift a towel by its corners and fold it.", 204, 13.6688],
+  ["Wipe the table", "Wipe the tabletop in a circular motion.", 78, 5.226315, "20260910_114019"],
   ["Reach around", "Reach around an obstacle to pick up a cup.", 90, 6.0304],
   ["Fold a towel", "Fold a towel on the tabletop.", 153, 10.2516]
 ];
-const file = index => "clip-" + String(index + 1).padStart(2, "0");
+function file(index, extension) {
+  const sequence = examples[index][4];
+  const suffix = sequence ? "?v=" + sequence : "";
+  return "clip-" + String(index + 1).padStart(2, "0") + "." + extension + suffix;
+}
 let activeClip = 0;
 let pendingSeek = null;
 let poster;
@@ -146,12 +154,18 @@ function choose(index, play) {
   activeClip = index;
   pendingSeek = null;
   error.hidden = true;
-  const stem = file(index);
+  const sequence = examples[index][4];
+  const source = $("#source-recording");
+  source.hidden = !sequence;
+  if (sequence) {
+    source.href = huggingFace.dataset + "/blob/" + revision + "/Interact/RGB/" + sequence + ".mp4";
+    source.title = "Interact · " + sequence;
+  } else source.removeAttribute("href");
   $("#current").textContent = examples[index][1];
   for (const item of $$(".clip")) item.setAttribute("aria-pressed", Number(item.dataset.index) === index);
   recording.setAttribute("aria-label", examples[index][1]);
-  recording.poster = stem + ".webp";
-  recording.src = stem + ".mp4";
+  recording.poster = file(index, "webp");
+  recording.src = file(index, "mp4");
   error.querySelector("a").href = recording.src;
   recording.defaultPlaybackRate = Number(speed.value);
   recording.load();
@@ -178,7 +192,7 @@ function group(which, play) {
     thumb.className = "thumb";
     const img = new Image();
     img.alt = "";
-    img.src = file(i) + ".webp";
+    img.src = file(i, "webp");
     thumb.append(img);
     button.append(thumb, examples[i][0]);
     button.onclick = () => {
